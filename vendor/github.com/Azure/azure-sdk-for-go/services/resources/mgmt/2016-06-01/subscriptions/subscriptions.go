@@ -8,10 +8,11 @@ package subscriptions
 
 import (
 	"context"
+	"net/http"
+
 	"github.com/Azure/go-autorest/autorest"
 	"github.com/Azure/go-autorest/autorest/azure"
 	"github.com/Azure/go-autorest/tracing"
-	"net/http"
 )
 
 // Client is the all resource groups and resources exist within subscriptions. These operation enable you get
@@ -257,7 +258,7 @@ func (client Client) ListLocationsPreparer(ctx context.Context, subscriptionID s
 		"subscriptionId": autorest.Encode("path", subscriptionID),
 	}
 
-	const APIVersion = "2016-06-01"
+	const APIVersion = "2019-11-01"
 	queryParameters := map[string]interface{}{
 		"api-version": APIVersion,
 	}
